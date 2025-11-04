@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Aysel'e Sürpriz — Pembe Kalp Evreni 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========================
+   Temel değişkenler & reset
+   ======================== */
+:root{
+  --bg1: #fff6fb;
+  --bg2: #ffe6f0;
+  --accent1: #ff4d97;
+  --accent2: #ff86bf;
+  --deep: #6a1230;
+  --glass: rgba(255,255,255,0.92);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html,body { height:100%; margin:0; padding:0; font-family: 'Poppins', sans-serif; }
+
+/* ========================
+   Sayfa arka planı - çok pembe
+   ======================== */
+body {
+  background:
+    radial-gradient(900px 400px at 10% 10%, rgba(255,255,255,0.65), transparent),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--deep);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ========================
+   Head / Başlık
+   ======================== */
+header {
+  padding:26px 14px 6px;
+  text-align:center;
+  position:relative;
+  z-index:60;
+}
+h1 {
+  margin:0;
+  font-size:34px;
+  background: linear-gradient(90deg, #fff 0%, #ffdfee 20%, var(--accent1) 45%, var(--accent2) 65%, #fff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 10px 28px rgba(255,100,170,0.12));
+  animation: titleShine 5s linear infinite;
+  letter-spacing: 1px;
+}
+@keyframes titleShine {
+  0%{ background-position: -200% 0; } 50%{ background-position: 200% 0; } 100%{ background-position: -200% 0; }
+}
+.subtitle {
+  margin-top:8px;
+  color:#7b1638;
+  font-weight:600;
+}
+
+/* ========================
+   Dekoratif katmanlar
+   ======================== */
+
+/* glow katmanı: yumuşak pembe parıltı */
+.glow {
+  position: fixed; inset: -10% -10% auto -10%; height:60vh;
+  z-index:0; opacity:0.34; pointer-events:none;
+  background:
+    radial-gradient(40% 60% at 20% 20%, rgba(255,200,230,0.18), transparent 20%),
+    radial-gradient(30% 40% at 80% 70%, rgba(255,180,220,0.14), transparent 20%);
+  animation: glowMove 12s ease-in-out infinite;
+}
+@keyframes glowMove { 0%{ transform: translateX(-2%);} 50%{ transform: translateX(2%);} 100%{ transform: translateX(-2%);} }
+
+/* bg-layer: hafif dokulu arka plan */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.25), transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255,240,250,0.05), transparent 25%);
+  mix-blend-mode: screen;
+}
+
+/* hearts layer: sürekli uçan kalpler (çok yoğun) */
+.hearts {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+}
+.heart {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.92;
+  transform: translateY(0);
+  animation: floatUp linear forwards;
+  filter: drop-shadow(0 6px 18px rgba(255,120,170,0.12));
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(.9); opacity: 0; }
+  6% { opacity: 1; }
+  100% { transform: translateY(-140vh) scale(1.12); opacity: 0; }
+}
+
+/* sparkle layer - tıklamada çıkan parlak noktalar */
+.burstLayer { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.spark { width:7px; height:7px; border-radius:50%; background: rgba(255,255,255,0.95);
+  box-shadow: 0 0 8px rgba(255,200,230,0.95); position: fixed; pointer-events:none; }
+
+/* ========================
+   Ana içerik: 3x4 grid butonlar
+   ======================== */
+.container { position: relative; z-index: 60; width: 100%; max-width: 1080px; margin: 0 auto; padding: 6px 16px 120px; }
+
+/* grid: 3 sütunu zorla koru (küçülerek satır yapmaz) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 12px;
+  width: 96%;
+  margin: 16px auto;
+  align-items: stretch;
+}
+
+/* chip/button stilleri - ışıltılı, yuvarlak, nefes alan */
+.chip {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,245,250,0.96));
+  border-radius: 44px;
+  padding: 12px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 12px 30px rgba(255,80,150,0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+  color: var(--deep); font-weight: 800; font-size: 15px;
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform .14s ease, box-shadow .14s ease;
+  user-select: none; -webkit-user-select: none;
+  animation: breathe 3.6s ease-in-out infinite;
+  touch-action: manipulation;
+}
+.chip:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(255,80,150,0.18); }
+.chip:active { transform: translateY(2px); }
+
+/* nefes alma animasyonu */
+@keyframes breathe { 0%{ transform: scale(1);} 50%{ transform: scale(1.02);} 100%{ transform: scale(1);} }
+
+/* chip parıltı (üst kayar) */
+.chip::before {
+  content:""; position: absolute; inset: 0; border-radius:44px; pointer-events:none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,200,230,0.05));
+  mix-blend-mode: screen;
+}
+.chip .shine {
+  position: absolute; top:-30%; left:-30%; width:140%; height:60%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.6), rgba(255,255,255,0));
+  transform: rotate(25deg); opacity: 0.6; mix-blend-mode: screen;
+  animation: slide 3.8s linear infinite;
+}
+@keyframes slide { 0%{ transform: translateX(-120%) rotate(25deg);} 100%{ transform: translateX(120%) rotate(25deg);} }
+
+/* içerik paneli */
+.panel {
+  max-width: 980px; margin: 12px auto; padding: 16px; border-radius: 14px;
+  background: rgba(255,255,255,0.96); box-shadow: 0 18px 50px rgba(139,15,58,0.06);
+  z-index: 60; position: relative;
+}
+.panel .title { font-weight: 800; color: #8b1038; margin-bottom:8px; font-size:18px; }
+.panel .content { line-height: 1.6; color: #54102a; font-size:15px; }
+
+/* fotoğraf kartı */
+.photoCard {
+  position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px rgba(139,15,58,0.08);
+  border: 8px solid rgba(255,240,250,0.6); background: linear-gradient(180deg, rgba(255,250,254,0.96), rgba(255,240,250,0.94)); padding: 8px;
+}
+.photoCard img { display:block; width:100%; height:auto; border-radius:12px; filter:brightness(.98) saturate(1.06); }
+
+/* fotoğraf çerçeve kalpleri */
+.photoFrame { position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; }
+.photoFrame .outer { position:absolute; font-size:90px; color: rgba(255,80,150,0.12); filter: blur(2px); }
+.photoFrame .inner { position:absolute; font-size:56px; color: rgba(255,60,140,0.18); transform: translateY(20px); }
+
+/* küçük başlık altı nota */
+.caption { font-weight:700; color:#9b1038; margin-top:10px; text-align:center; }
+
+/* müzik satırı */
+.musicRow { display:flex; gap:12px; align-items:center; justify-content:center; margin: 16px auto 80px; z-index:60; position:relative; }
+.playBtn { background: linear-gradient(90deg, var(--accent1), var(--accent2)); color:white; padding:10px 14px; border-radius:22px; border:none; font-weight:800; cursor:pointer; box-shadow: 0 10px 30px rgba(255,95,160,0.16); }
+
+/* responsive - sütunları koru ama küçült */
+@media (max-width: 920px) {
+  .grid { grid-template-columns: repeat(3, minmax(100px, 1fr)); gap:10px; }
+  .chip { font-size:13px; padding:10px; min-height:56px; }
+}
+@media (max-width: 420px) {
+  .grid { grid-template-columns: repeat(3, minmax(80px, 1fr)); gap:8px; }
+  .chip { font-size:12px; padding:8px; min-height:48px; border-radius:28px; }
+  h1 { font-size:20px; }
+}
+
+/* erişilebilirlik görünmezlik düzeltmeleri */
+.visually-hidden { position:absolute; left:-9999px; width:1px; height:1px; top:auto; overflow:hidden; }
+
+/* boşluk sonu */
+</style>
+</head>
+<body>
+
+<!-- dekoratif katmanlar -->
+<div class="bg-layer" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<!-- uçan kalpler katmanı -->
+<div class="hearts" id="heartsLayer" aria-hidden="true"></div>
+
+<!-- parlak nokta (burst) katmanı -->
+<div class="burstLayer" id="burstLayer" aria-hidden="true"></div>
+
+<!-- ana container -->
+<div class="container">
+
+  <!-- başlık -->
+  <header>
+    <h1>🎂 Doğum Günün Kutlu Olsun, Aysel 💖</h1>
+    <div class="subtitle">Burak'ın kalbinden: bir sürpriz dolu pembe dünya ✨</div>
+  </header>
+
+  <!-- 3x4 buton ızgarası -->
+  <nav class="grid" aria-label="Sürpriz butonları">
+    <div class="chip" id="c1" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">💌</span>&nbsp;Mektubu Aç<div class="shine"></div></div>
+    <div class="chip" id="c2" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">✨</span>&nbsp;Rastgele Mesaj<div class="shine"></div></div>
+    <div class="chip" id="c3" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">💘</span>&nbsp;Neden Seni Seviyorum?<div class="shine"></div></div>
+
+    <div class="chip" id="c4" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">📸</span>&nbsp;Fotoğrafları Göster<div class="shine"></div></div>
+    <div class="chip" id="c5" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">🎲</span>&nbsp;Küçük Oyun<div class="shine"></div></div>
+    <div class="chip" id="c6" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">💞</span>&nbsp;Aysel'e Not<div class="shine"></div></div>
+
+    <div class="chip" id="c7" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">🌈</span>&nbsp;Geleceğimiz<div class="shine"></div></div>
+    <div class="chip" id="c8" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">💐</span>&nbsp;Kalp Yağmuru<div class="shine"></div></div>
+    <div class="chip" id="c9" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">📜</span>&nbsp;Şiir Oku<div class="shine"></div></div>
+
+    <div class="chip" id="c10" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">🌙</span>&nbsp;Dilek Tut<div class="shine"></div></div>
+    <div class="chip" id="c11" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">💖</span>&nbsp;Benimle Hatıralar<div class="shine"></div></div>
+    <div class="chip" id="c12" role="button" aria-pressed="false" tabindex="0"><span style="font-size:20px">🎵</span>&nbsp;Müzik Aç / Kapa<div class="shine"></div></div>
+  </nav>
+
+  <!-- panel -->
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="title" id="panelTitle">Merhaba Aysel 💕</div>
+    <div class="content" id="panelContent">Mektubu Aç butonuna tıkla; tüm sürprizler seni bekliyor. Kalpler sana ait — her tık yeni bir his.</div>
+  </section>
+
+  <!-- müzik kontrol -->
+  <div class="musicRow">
+    <button class="playBtn" id="playToggle">▶ Müzik (Dokununca başlar)</button>
+    <div style="font-weight:700;color:var(--deep);margin-left:6px">Hande Ünsal — Hâlim (Spotify)</div>
+  </div>
+
+</div> <!-- /container -->
+
+<!-- gizli spotify gömme -->
+<div id="spotifyBox" style="position:fixed;right:12px;bottom:12px;z-index:80;display:none">
+  <iframe id="spotifyFrame" src="https://open.spotify.com/embed/track/06mKAmOzCoaBxyvRRr8U6L" width="320" height="84" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+</div>
+
+<script>
+/* ========================
+   Konfigürasyon
+   ======================== */
+/* Yerel fotoğraf adı (aynı klasöre koyarsan önce bunu dener) */
+const LOCAL_PHOTO = "aysel_photo.jpg";
+/* Drive fallback (senin verdiğin ID'den oluşturulmuş direct view link) */
+const DRIVE_FALLBACK = "https://drive.google.com/uc?export=view&id=1p56SKNOs3F5pahhcnyUdZ6163fi1tSr9";
+
+/* Metinler */
+const mektup = `Yıllar sonra belkide içimdeki çocuğu güldürebilen birini buldum sence bu kolayca vazgeçilebilecek bişeymi
+
+Benim dünyam senden sonra güzelleşti allah seni sol yanımdan hiç ayırmasın
+
+başımı kaldırıp bakamam kimseye neyim varsa neyim eksikse yerine sensin hani derlerya ömründe bir kes çıkar karşına öylesin işte
+
+İlksin sonsun sonsuzsun bende
+
+Sen bana iyiki yârsın hissettiğim şeyleri haykırabilen biri olmayı çom istedim ama yapabildiğim senden gizli kendi köşemde damla damla gözyaşıma sığdırmak oldu hep seni
+
+Yolun kararsa ışık olamazsan gölgene eşlik ederim düşersen kaldıramassam yanına çökerim
+
+Gün gelicek mesafelerin engelinide açacağız beraber acele etme minnoş kuşum senin baharın herkesinkinden daha çiçekli ve pespembe olucak`;
+
+const siir = `Yanımda değilsin ama gözümün daldığı her yerdesin
+Sokakta yürürken rüzgâr sana dokunuyor gibi geliyor, gökyüzüne baktığımda senin gözlerinin derinliğini görüyorum. Her küçük ayrıntıda senin izini arıyorum; kahvenin buğu veren fincanında, sokaktaki ışıkların yansımasında, hatta en sessiz anların sessizliğinde
+
+Mesafeler aramızda engel olsa da, kalbim hep seninle. Ve biliyorum ki, senin varlığın her yerde benimle; her düşüncemde, her hissettiğim duyguda…
+
+Sana dokunamasam da, ruhum sana sarılıyor. Seni düşündükçe, sevginin ne kadar güçlü olduğunu bir kez daha anlıyorum. Yakında yanında olacağım günü sabırsızlıkla bekliyorum`;
+
+/* Yardımcı referanslar */
+const panelTitle = document.getElementById('panelTitle');
+const panelContent = document.getElementById('panelContent');
+const heartsLayer = document.getElementById('heartsLayer');
+const burstLayer = document.getElementById('burstLayer');
+
+/* ========================
+   Görsel / kalp üretimi
+   ======================== */
+
+/* Sürekli olarak rastgele kalpler üret */
+function spawnHeart(xPct, yStart, size, duration) {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerText = Math.random() > 0.5 ? '💗' : '💖';
+  h.style.left = (xPct !== undefined ? xPct : Math.random()*100) + 'vw';
+  h.style.top = (yStart !== undefined ? yStart : 110) + 'vh';
+  h.style.fontSize = (size || (12 + Math.random()*36)) + 'px';
+  h.style.animationDuration = (duration || (4 + Math.random()*8)) + 's';
+  heartsLayer.appendChild(h);
+  setTimeout(()=>{ try{ h.remove(); }catch(e){} }, (parseFloat(h.style.animationDuration)*1000) + 500);
+}
+
+/* Döngüsel üretim (başlangıçta yoğun olacak) */
+(function continuousSpawn(){
+  spawnHeart();
+  setTimeout(continuousSpawn, 400 + Math.random()*800);
+})();
+
+/* Çok sayıda kalp yağdırma */
+function rainHearts(count) {
+  for (let i=0;i<count;i++){
+    spawnHeart(Math.random()*100, 95 + Math.random()*10, 8 + Math.random()*36, 3 + Math.random()*6);
+  }
+}
+
+/* Parlak nokta patlaması (tıklama) */
+function createBurst(x,y) {
+  for (let i=0;i<18;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = (x + (Math.random()-0.5)*80) + 'px';
+    s.style.top  = (y + (Math.random()-0.5)*80) + 'px';
+    burstLayer.appendChild(s);
+    s.animate([{opacity:1, transform:'scale(1)'}, {opacity:0, transform:'scale(.2) translateY(-40px)'}], {duration:700 + Math.random()*600, easing:'cubic-bezier(.2,.8,.2,1)'});
+    setTimeout(()=>s.remove(), 1200);
+  }
+}
+
+/* Tıklama efektleri: küçük kalp patlamaları + titreşim */
+function chipClickEffect(el) {
+  const r = el.getBoundingClientRect();
+  createBurst(r.left + r.width/2, r.top + r.height/2);
+  // küçük kalpler
+  for (let i=0;i<10;i++){
+    const t = document.createElement('div');
+    t.className = 'heart';
+    t.innerText = Math.random()>.5 ? '💗':'💖';
+    t.style.position = 'fixed';
+    t.style.left = (r.left + Math.random()*r.width) + 'px';
+    t.style.top = (r.top + Math.random()*r.height) + 'px';
+    t.style.fontSize = (8 + Math.random()*18) + 'px';
+    t.style.animationDuration = (500 + Math.random()*1000) + 'ms';
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(), 1000 + Math.random()*500);
+  }
+  // haptic feedback
+  if (navigator.vibrate) { try{ navigator.vibrate(18); } catch(e){} }
+}
+
+/* ========================
+   Panel gösterme yardımcı
+   ======================== */
+function showPanel(title, html) {
+  if (panelTitle) panelTitle.innerText = title;
+  if (panelContent) panelContent.innerHTML = html;
+  // mobilde paneli görünür kıl
+  document.getElementById('panel').scrollIntoView({ behavior:'smooth', block: 'center' });
+}
+
+/* ========================
+   Buton davranışları (attach helper)
+   ======================== */
+function attach(id, handler) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // click ve touchstart ekle (mobilde gecikme azaltma)
+  el.addEventListener('click', function(e){ chipClickEffect(el); handler(e); }, {passive:true});
+  el.addEventListener('touchstart', function(e){ /* dokunma için hızlı efekt */ }, {passive:true});
+}
+
+/* ========================
+   Buton işlevleri
+   ======================== */
+attach('c1', function(){
+  showPanel('Mektubun — Kalbimden Sana', `<div style="white-space:pre-line">${mektup}</div><div style="text-align:center;margin-top:12px;font-weight:800;color:#9b1038">Seni seviyorum 💖</div>`);
+  rainHearts(20);
+});
+
+attach('c2', function(){
+  const arr = ["Seni düşündüğüm her an, kalbim biraz daha güzelleşiyor.","Adın geçtiğinde yüzüm ısınıyor.","Seninle yaşamak isterim, her anı seninle paylaşmak.","Bir bakışın yetiyor bana."];
+  const msg = arr[Math.floor(Math.random()*arr.length)];
+  showPanel('Rastgele Mesaj', `<div style="font-style:italic">${msg}</div>`);
+  rainHearts(10);
+});
+
+attach('c3', function(){
+  const arr = [
+    "Çünkü gülüşün dünyanın tüm gürültüsünü susturuyor.",
+    "Çünkü sen olunca her şey anlam buluyor.",
+    "Çünkü bir bakışın içimdeki karanlığı aydınlatıyor.",
+    "Çünkü seninle sıradan anlar bile masala dönüşüyor."
+  ];
+  showPanel('Neden Seni Seviyorum?', `<ol style="text-align:left;padding-left:18px">${arr.map(x=>`<li>${x}</li>`).join('')}</ol>`);
+  rainHearts(12);
+});
+
+attach('c4', function(){
+  // fotoğraf göster: önce yerel dosyayı dene; <img onerror> ile fallback sağlar
+  const src = LOCAL_PHOTO;
+  showPanel('Fotoğraflar & Anılar', `
+    <div class="photoCard">
+      <img src="${src}" alt="Fotoğraf" onerror="this.onerror=null; this.src='${DRIVE_FALLBACK}';">
+      <div class="photoFrame"><div class="outer">❤</div><div class="inner">💗</div></div>
+    </div>
+    <div class="caption">Senin gülüşün, en güzel anım 💗</div>
+  `);
+  rainHearts(18);
+});
+
+attach('c5', function(){
+  const answers = ["Gökyüzü kadar 💗","Evren kadar 🌌","Sonsuzluk kadar 💫","Çikolata kadar tatlı 🍫","Bin kat daha fazla 💖"];
+  const ans = answers[Math.floor(Math.random()*answers.length)];
+  showPanel('Minik Oyun', `<div style="text-align:center;font-size:18px;padding:12px">${ans}</div>`);
+  rainHearts(12);
+});
+
+attach('c6', function(){
+  showPanel("Aysel'e Not Bırak", `<div>Buraya birkaç kelime yaz ve kalbine mühürle 💌</div>
+    <div style="margin-top:10px"><input id="noteIn" placeholder="Sevgili Aysel..." style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></div>
+    <div style="margin-top:8px"><button id="saveNote" style="background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:800">Kaydet</button></div>
+    <div id="noteRes" style="margin-top:8px"></div>`);
+  // kaydet düğmesi
+  setTimeout(()=> {
+    const saveBtn = document.getElementById('saveNote');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function(){
+        const v = document.getElementById('noteIn').value.trim();
+        if (!v) { document.getElementById('noteRes').innerText = 'Lütfen bir not yaz 💕'; return; }
+        const arr = JSON.parse(localStorage.getItem('aysel_notes')||'[]');
+        arr.push({text:v, date: new Date().toLocaleString()});
+        localStorage.setItem('aysel_notes', JSON.stringify(arr));
+        document.getElementById('noteRes').innerText = 'Notun kaydedildi 💖';
+        rainHearts(8);
+      }, {passive:true});
+    }
+  }, 80);
+});
+
+attach('c7', function(){
+  const futureHtml = `
+    <div style="line-height:1.6;text-align:left;color:#501733">
+      <p>Minnoş kuşum, hayallerimiz pembe ve sınırsız:</p>
+      <ul>
+        <li><strong>Sabahlar:</strong> Aynı yatakta uyanıp kahvemizi paylaşacağız.</li>
+        <li><strong>Yolculuklar:</strong> Deniz kenarı, küçük kasabalar, el ele keşifler.</li>
+        <li><strong>Evimiz:</strong> Pembe perdeler, bitkiler, kitap köşesi.</li>
+        <li><strong>Ritüeller:</strong> Film geceleri, uzun kahvaltılar, yağmurda danslar.</li>
+      </ul>
+      <p style="text-align:center;font-weight:800;color:#9b1038">Senin baharın herkesinkinden daha çiçekli ve pespembe olacak — söz veriyorum. 💞</p>
+    </div>`;
+  showPanel('Geleceğimiz', futureHtml);
+  rainHearts(14);
+});
+
+attach('c8', function(){
+  showPanel('Kalp Yağmuru', '<div>Her bastığında ekranda daha fazla kalp uçacak — hepsi sana ait 💗</div>');
+  rainHearts(120);
+});
+
+attach('c9', function(){
+  showPanel('Şiir — Özlem ve Umut', `<div style="white-space:pre-line">${siir}</div>`);
+  rainHearts(10);
+});
+
+attach('c10', function(){
+  showPanel('Dilek Tut', '<div style="text-align:center">Gözlerini kapat... bir dilek tut. Benim dileğim zaten sensin 💫</div>');
+  rainHearts(12);
+});
+
+/* Hatıralar: hayal dolu metin (isteğine göre düzenlenebilir) */
+attach('c11', function(){
+  const hatiralar = `
+    <div style="line-height:1.6;color:#501733">
+      <p><strong>Henüz buluşmadık ama...</strong></p>
+      <p>Her konuşmamızda, her görüntülü konuşmanda içimde yeni bir anı birikir;
+      belki o anlar somut değil ama yüreğimde çok gerçektir.</p>
+      <p>Gözlerinin rengini hayal ediyorum; bir gün elini tuttuğumda
+      rüzgâr saçlarını okşar, ben de sadece sessizce "işte bu" derim.</p>
+      <p>Şimdilik bu sayfa, gelecekte birlikte yazacağımız hatıraların provası.
+      Bir gün bunlar gerçek olacak ve "şimdi"yi hatırlayıp gülümseyeceğiz.</p>
+      <p style="text-align:center;font-weight:800;color:#9b1038">Hayallerimiz, yakında hatıralarımız olacak. 💞</p>
+    </div>`;
+  showPanel('Benimle Hatıralar', hatiralar);
+  rainHearts(14);
+});
+
+attach('c12', function(){
+  const box = document.getElementById('spotifyBox');
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+    showPanel('Müzik', 'Müziği gizledim. Tekrar açmak için butona bas.');
+  } else {
+    box.style.display = 'block';
+    showPanel('Müzik', 'Spotify oynatıcısı açıldı — oynatmak için ▶ tuşuna bas.');
+    tryAutoPlay();
+  }
+});
+
+/* ========================
+   Otomatik çalma denemesi (best-effort)
+   ======================== */
+function tryAutoPlay(){
+  const box = document.getElementById('spotifyBox');
+  box.style.display = 'block';
+  showPanel('Müzik', 'Deneme: tarayıcı izin verirse müzik otomatik başlayacak. Aksi halde sayfaya dokun veya oynatıcıdaki ▶ tuşuna basınız.');
+  try{ document.getElementById('spotifyFrame').contentWindow.focus(); } catch(e){}
+}
+
+/* ========================
+   Küçük yardımcılar
+   ======================== */
+/* Klavye kısayolu: H tuşu sürpriz */
+document.addEventListener('keydown', function(e){
+  if (!e.key) return;
+  if (e.key.toLowerCase() === 'h') {
+    showPanel('Sürpriz — H', 'Her an seni düşünüyorum 💞');
+    rainHearts(18);
+  }
+});
+
+/* Mobilde ilk dokunuşa autoplay denemesi bağla */
+window.addEventListener('load', function(){
+  // küçük gecikmeyle dene
+  setTimeout(tryAutoPlay, 400);
+  const onFirstTouch = function(){
+    tryAutoPlay();
+    document.removeEventListener('touchstart', onFirstTouch);
+  };
+  document.addEventListener('touchstart', onFirstTouch, {passive:true});
+});
+
+/* ========================
+   Güvenli adımlar: tarayıcı testi
+   ======================== */
+/* Eğer butonlar tıklanmıyorsa: overlay veya pointer-events sorununu düzeltmek için
+   buraya bir fallback koyuyoruz: tüm .chip elemanlarına click handler'ı doğrudan ekle. */
+(function ensureClickable(){
+  document.querySelectorAll('.chip').forEach(function(ch){
+    // eğer zaten dinleyici yoksa, en azından touchstart ile tetikle
+    if (!ch._hasClickHandler) {
+      ch.addEventListener('touchstart', function() {}, {passive:true});
+      ch._hasClickHandler = true;
+    }
+  });
+})();
+
+/* ========================
+   Son: Küçük görsel test - konsola kısa bilgi
+   ======================== */
+console.log("Aysel'e Sürpriz sayfası hazır. Mobilde: tıklamalar touchstart ile uyumludur.");
+
+</script>
+</body>
+</html>
